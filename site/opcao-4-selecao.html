@@ -194,7 +194,9 @@ mark{background:linear-gradient(var(--p300),var(--p300)) 0 88%/var(--mk,100%) .4
 .cstack-org{margin-top:var(--s2);font-size:.95rem;color:var(--g900);max-width:60ch}
 @media(max-width:767px){
   .cstack-layer{position:static;margin-bottom:var(--s3);transform:none!important}
-  .cstack-in{grid-template-columns:1fr;min-height:0;transform:none!important;opacity:1!important}
+  .cstack-in{grid-template-columns:1fr;min-height:0}
+  .portrait{margin-inline:auto}
+  .portrait-cap{text-align:center}
 }
 @media(prefers-reduced-motion:reduce){
   .cstack-layer{position:static;margin-bottom:var(--s3);transform:none!important}
@@ -206,7 +208,7 @@ mark{background:linear-gradient(var(--p300),var(--p300)) 0 88%/var(--mk,100%) .4
 .cite .j{color:var(--p700);margin-bottom:var(--s2)}
 .cite h3{font-family:var(--f-serif);font-weight:400;font-style:italic;font-size:clamp(1.8rem,3.6vw,3.4rem);line-height:1.1;color:var(--g900)}
 .cite .meta{margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
-.doi{display:inline-flex;align-items:center;gap:var(--s1);border:1px solid var(--g700);border-radius:var(--r-pill);padding:.45rem 1rem;color:var(--g700);background:var(--g100);text-decoration:none;transition:background .3s,color .3s}
+.doi{display:inline-flex;align-items:center;gap:var(--s1);max-width:100%;flex-wrap:wrap;overflow-wrap:anywhere;border:1px solid var(--g700);border-radius:var(--r-pill);padding:.45rem 1rem;color:var(--g700);background:var(--g100);text-decoration:none;transition:background .3s,color .3s}
 .doi:hover{background:var(--g700);color:var(--paper)}
 .cite .auth{margin-top:var(--s3);max-width:60rem;color:var(--ink)}
 .cite .auth strong{background:linear-gradient(var(--p300),var(--p300)) 0 90%/100% .4em no-repeat}
@@ -846,7 +848,7 @@ mark{background:linear-gradient(var(--p300),var(--p300)) 0 88%/var(--mk,100%) .4
 
   /* ---------- Certificações: pilha sticky 3D ---------- */
   function setupCerts(){
-    if(reduce||isMobile()) return;
+    if(reduce) return;
     var layers=$$(".cstack-layer");
     layers.forEach(function(l,i){
       gsap.from($(".cstack-in",l),{rotateX:-24,y:90,opacity:0,duration:1.1,ease:"expo.out",scrollTrigger:{trigger:l,start:"top 92%",once:true}});
